@@ -495,7 +495,7 @@ async function openLogin(){
  $('aF').onclick=()=>openSetup(true);setTimeout(()=>$('aU').focus(),40);
 }
 function openSetup(reset){
- modal('<h3>'+(reset?'ساخت دوباره نام کاربری و رمز':'راه‌اندازی حساب نویسنده')+'</h3><p class="hint">'+(reset?'برای بازنشانی، یک توکن GitHub تازه بسازید. این کار ثابت می‌کند صاحب سایت هستید. واژه‌ها دست نمی‌خورند.':'این کار فقط یک بار انجام می‌شود.')+' توکن را از <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">این صفحه GitHub</a> بسازید: در بخش Repository access فقط مخزن <b>'+REPO+'</b> را انتخاب کنید و در Permissions گزینه Contents را روی Read and write بگذارید.</p>'
+ modal('<h3>'+(reset?'ساخت دوباره نام کاربری و رمز':'راه‌اندازی حساب نویسنده')+'</h3><p class="hint">'+(reset?'برای بازنشانی، یک توکن GitHub تازه بسازید. این کار ثابت می‌کند صاحب سایت هستید. واژه‌ها دست نمی‌خورند.':'این کار فقط یک بار انجام می‌شود.')+' توکن را از <a href="https://github.com/settings/personal-access-tokens/new?name=lori-dictionary&amp;description=Lori%20dictionary%20site&amp;target_name=mahboubmv93-lab&amp;expires_in=none&amp;contents=write" target="_blank" rel="noopener">این صفحه GitHub</a> بسازید: بیشتر تنظیمات آماده است؛ فقط در بخش Repository access گزینه Only select repositories و مخزن <b>'+REPO+'</b> را انتخاب کنید، پایین صفحه Generate token را بزنید و توکن را این‌جا بچسبانید.</p>'
   +field('sT','توکن GitHub','password','off')+field('aU','نام کاربری دلخواه','text','username')+field('aP','رمز عبور (دست‌کم ۸ نویسه)','password','new-password')+field('aP2','تکرار رمز عبور','password','new-password')+'<div class="err" id="aE"></div>',
   [{label:'ذخیره و ورود',cls:'p',on:()=>{doSetup();return false}},{label:'انصراف'}]);
  setTimeout(()=>$('sT').focus(),40);
