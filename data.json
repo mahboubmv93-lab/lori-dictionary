@@ -1,6 +1,22 @@
 {
  "app": "lori-dictionary",
  "version": 1,
- "meta": {"title": "واژه‌نامه لری به فارسی", "author": "", "font": "Vazirmatn", "size": "A5", "cols": "2"},
- "entries": []
+ "meta": {
+  "title": "واژه‌نامه لری به فارسی",
+  "author": "",
+  "font": "Vazirmatn",
+  "size": "A5",
+  "cols": "2"
+ },
+ "entries": [
+  {
+   "id": "emxcag7wo92xuuq",
+   "word": "نوفت",
+   "meanings": [
+    "دماغ"
+   ],
+   "note": "",
+   "created": 1796588574216
+  }
+ ]
 }
