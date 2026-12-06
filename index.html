@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>واژه‌نامه لری به فارسی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm writer's desk; quiet tools that serve the words, formal like a printed lexicon.
+   IDEA: the editor of a bilingual dictionary: index cards on one side, the typeset book on the other.
+   PICTURE: the entry form itself, then the live book page set in two columns.
+   COLOUR and TYPE: paper white, ink blue-black, madder red accent from Lori kilims; Vazirmatn throughout, Naskh optional for the book.
+   LAYOUT: top bar with two tabs; editor = form column + sorted card list; book = settings strip + paper preview. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f7,#12151b);--card:light-dark(#fff,#1b2029);--ink:light-dark(#18202e,#e8ebf1);--mute:light-dark(#5b6475,#9aa3b4);
+--line:light-dark(#dde1e8,#2c3340);--acc:light-dark(#a3122a,#ff6b7d);--acc2:light-dark(#1f3a5f,#8fb4e6);--warn:light-dark(#fff4e0,#3a2c12);--warnink:light-dark(#7a4b00,#ffcf7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+header{background:var(--acc2);color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+:root[data-theme=dark] header{color:#0d1520}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) header{color:#0d1520}}
+header h1{margin:0;font-size:22px;font-weight:800;line-height:1.2}
+header small{display:block;font-size:13px;opacity:.85;font-weight:400}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:0;background:transparent;color:inherit;padding:10px 18px;border-radius:999px;min-height:44px;cursor:pointer;font-weight:500;opacity:.85}
+nav button[aria-selected=true]{background:rgba(255,255,255,.95);color:#1f3a5f;opacity:1}
+.acct{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.acct button{border:1px solid rgba(255,255,255,.5);background:transparent;color:inherit;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.acct .lg-btn{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+#who{font-weight:700}
+.dlg input[type=text],.dlg input[type=password]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:46px;direction:ltr;text-align:right}
+.err{color:var(--acc);font-size:14px;min-height:1.4em;margin-top:8px}
+.chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px;margin-top:12px}
+.linkb{background:none;border:0;color:var(--acc2);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:14px}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h2{margin:0 0 14px;font-size:19px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px;font-weight:500}
+input[type=text],textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px;min-height:46px}
+#word{font-size:24px;font-weight:700}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.tools{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:4px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:4px}
+.tools button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;cursor:pointer;font-size:22px;line-height:1;padding:0 6px}
+.tools button:hover{border-color:var(--acc)}
+.tools .sep{width:1px;background:var(--line);margin:4px 4px}
+.tools .lt{font-size:19px}
+.mrow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.mrow .n{flex:none;width:26px;text-align:center;color:var(--mute);font-weight:700}
+.mrow input{flex:1}
+.x{flex:none;width:44px;height:44px;border:1px solid var(--line);background:transparent;border-radius:10px;cursor:pointer;color:var(--mute);font-size:20px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:500}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+:root[data-theme=dark] .btn.p{color:#1a0006}
+.btn.ghost{border-style:dashed;color:var(--acc2)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.hint{font-size:13px;color:var(--mute)}
+.alert{background:var(--warn);color:var(--warnink);border-radius:10px;padding:8px 12px;font-size:14px;margin-top:8px}
+.alert button{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0 4px;font-weight:700}
+.editing{background:var(--acc2);color:#fff;padding:6px 12px;border-radius:8px;font-size:14px;margin-bottom:8px;display:none}
+.listhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.listhead input{max-width:280px}
+.count{font-size:14px;color:var(--mute)}
+.lg{margin:18px 0 6px;font-size:22px;font-weight:800;color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:2px}
+.it{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px dashed var(--line)}
+.it:last-child{border-bottom:0}
+.it .t{flex:1}
+.it b{font-size:20px}
+.it .m{display:block;color:var(--mute);font-size:15px}
+.it .acts{display:flex;gap:4px;flex:none}
+.it .acts button{min-width:44px;min-height:40px;border:1px solid var(--line);background:transparent;border-radius:8px;cursor:pointer;font-size:13px;color:var(--mute)}
+.it.flash{animation:fl 1.6s ease}
+@keyframes fl{from{background:var(--warn)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.it.flash{animation:none}}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+#list{max-height:72vh;overflow:auto}
+@media(max-width:860px){#list{max-height:none}}
+.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 14px;align-items:end}
+.paper{background:#fff;color:#111;max-width:820px;margin:20px auto 0;box-shadow:0 2px 0 var(--line),0 10px 30px rgba(0,0,0,.12);border-radius:4px;padding:48px clamp(18px,6vw,64px)}
+.status{font-size:13px;color:var(--mute);margin-top:8px}
+.ov{position:fixed;inset:0;background:rgba(10,14,22,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.ov.on{display:flex}
+.dlg{background:var(--card);border-radius:14px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:22px;border:1px solid var(--line)}
+.dlg h3{margin:0 0 10px;font-size:19px}
+.dup{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.dup b{font-size:19px}
+.dup .why{font-size:12px;color:var(--acc);font-weight:700;display:block}
+mark{background:light-dark(#ffe08a,#6b5310);color:inherit;border-radius:3px;padding:0 2px}
+#toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:60}
+#toast.on{opacity:1}
+.hidden{display:none!important}
+body.guest #tab-book>.panel{display:none}
+body.guest .paper{user-select:none;-webkit-user-select:none}
+.gnote{display:none;max-width:820px;margin:0 auto;text-align:center;font-size:14px;color:var(--mute)}
+body.guest .gnote{display:block}
+@media print{
+ body.guest main,body.guest header{display:none!important}
+ body.guest::after{content:"چاپ این کتاب فقط برای نویسنده مجاز است.";display:block;text-align:center;font:20px Vazirmatn,sans-serif;padding:80px 20px}
+ header,#tab-write,.noprint,.ov,#toast{display:none!important}
+ #tab-book{display:block!important}
+ body,main{background:#fff;padding:0;margin:0;max-width:none}
+ .paper{box-shadow:none;margin:0;padding:0;max-width:none}
+}
+</style>
+<style id="bookcss"></style>
+<style id="pagecss"></style>
+</head>
+<body class="guest">
+<header class="noprint">
+  <h1>واژه‌نامه لری به فارسی<small>ثبت واژه‌ها، چیدمان الفبایی خودکار و چاپ کتاب</small></h1>
+  <nav role="tablist">
+    <button role="tab" id="t-write" aria-selected="false" class="hidden">ثبت واژه</button>
+    <button role="tab" id="t-book" aria-selected="true">نمای کتاب و چاپ</button>
+  </nav>
+  <div class="acct">
+    <button id="t-login" class="lg-btn" disabled>در حال آماده‌سازی…</button>
+    <span id="who" class="hidden"></span>
+    <button id="chpw" class="hidden">تغییر رمز</button>
+    <button id="logout" class="hidden">خروج</button>
+  </div>
+</header>
+
+<main>
+<section id="tab-write" class="hidden">
+ <div class="grid">
+  <div class="panel">
+   <div class="editing" id="editing">در حال ویرایش مدخل</div>
+   <h2 id="formTitle">مدخل تازه</h2>
+   <div class="tools" id="tools" aria-label="اعراب و نویسه‌های ویژه">
+    <button data-c="&#x064E;" title="فتحه (زبر)">◌َ</button>
+    <button data-c="&#x0650;" title="کسره (زیر)">◌ِ</button>
+    <button data-c="&#x064F;" title="ضمه (پیش)">◌ُ</button>
+    <button data-c="&#x0652;" title="سکون">◌ْ</button>
+    <button data-c="&#x0651;" title="تشدید">◌ّ</button>
+    <button data-c="&#x064B;" title="تنوین نصب">◌ً</button>
+    <button data-c="&#x064D;" title="تنوین جر">◌ٍ</button>
+    <button data-c="&#x064C;" title="تنوین رفع">◌ٌ</button>
+    <button data-c="&#x0670;" title="الف کوچک (الف خنجری)">◌ٰ</button>
+    <button data-c="&#x0654;" title="همزه روی حرف">◌ٔ</button>
+    <span class="sep"></span>
+    <button class="lt" data-c="&#x200C;" title="نیم‌فاصله">‌|‌</button>
+    <button class="lt" data-c="ء" title="همزه">ء</button>
+    <button class="lt" data-c="ڤ" title="و لری (ڤ)">ڤ</button>
+    <button class="lt" data-c="ۊ" title="واو با دو نقطه (ۊ)">ۊ</button>
+    <button class="lt" data-c="ۉ" title="واو کوتاه (ۉ)">ۉ</button>
+    <button class="lt" data-c="ڵ" title="لام ستبر (ڵ)">ڵ</button>
+    <button class="lt" data-c="ێ" title="یای کوتاه (ێ)">ێ</button>
+   </div>
+   <p class="hint">روی خانه‌ای که می‌نویسید کلیک کنید، بعد اعراب را از نوار بالا بزنید؛ پشت حرف قبلی می‌نشیند.</p>
+
+   <label for="word">واژه لری</label>
+   <input type="text" id="word" autocomplete="off" placeholder="مثلاً: دَس‌مال">
+   <div id="wordWarn"></div>
+
+   <label>معنی یا معنی‌های فارسی</label>
+   <div id="meanings"></div>
+   <div id="meanWarn"></div>
+   <button class="btn ghost" id="addMeaning" type="button">+ افزودن معنی دیگر</button>
+
+   <label for="note">توضیح یا مثال (اختیاری)</label>
+   <textarea id="note" placeholder="جمله نمونه، تلفظ، منطقه گویش…"></textarea>
+
+   <div class="row">
+    <button class="btn p" id="save" type="button">ثبت در کتاب</button>
+    <button class="btn" id="clear" type="button">پاک کردن فرم</button>
+    <span class="hint">میانبر: Ctrl + Enter</span>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="listhead">
+    <h2 style="margin:0">واژه‌های ثبت‌شده <span class="count" id="count"></span></h2>
+    <input type="text" id="q" placeholder="جستجو در واژه‌ها و معنی‌ها">
+   </div>
+   <div id="list"></div>
+   <div class="row" style="border-top:1px solid var(--line);padding-top:14px">
+    <button class="btn" id="exp" type="button">پشتیبان‌گیری (JSON)</button>
+    <button class="btn" id="copyJson" type="button">کپی داده‌ها</button>
+    <label class="btn" style="margin:0;color:var(--ink);font-size:16px">بارگذاری پشتیبان<input type="file" id="imp" accept=".json,application/json" hidden></label>
+   </div>
+   <div class="row" style="margin-top:8px"><button class="btn" id="resave" type="button">ذخیره دوباره در GitHub</button></div>
+   <div class="status" id="status">در حال بارگذاری…</div>
+  </div>
+ </div>
+</section>
+
+<section id="tab-book">
+ <div class="panel noprint">
+  <div class="bar">
+   <div><label for="bTitle">عنوان کتاب</label><input type="text" id="bTitle"></div>
+   <div><label for="bAuthor">نویسنده / گردآورنده</label><input type="text" id="bAuthor"></div>
+   <div><label for="bFont">قلم کتاب</label><select id="bFont"><option value="Vazirmatn">وزیرمتن</option><option value="Noto Naskh Arabic">نسخ (Noto Naskh)</option><option value="Amiri">امیری</option></select></div>
+   <div><label for="bSize">اندازه صفحه</label><select id="bSize"><option value="A4">A4</option><option value="A5">A5 (رقعی‌مانند)</option></select></div>
+   <div><label for="bCols">ستون‌ها</label><select id="bCols"><option value="2">دو ستون</option><option value="1">یک ستون</option></select></div>
+  </div>
+  <div class="row">
+   <button class="btn p" id="print" type="button">چاپ کتاب</button>
+   <button class="btn" id="dlBook" type="button">دانلود نسخه چاپی (HTML)</button>
+  </div>
+  <p class="hint">در پنجره چاپ می‌توانید «ذخیره به‌صورت PDF» را هم انتخاب کنید.</p>
+ </div>
+ <p class="gnote noprint">این کتاب فقط برای خواندن است. چاپ و دانلود فقط برای نویسنده پس از ورود فعال است.</p>
+ <div class="paper"><div id="book"></div></div>
+</section>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="dlg" id="dlg"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+
+/* ---------- Persian alphabet ordering ---------- */
+const ORDER='آابپتثجچحخدذرزژسشصضطظعغفڤقکگلڵمنوۊۉهیێ';
+const RANK={};[...ORDER].forEach((c,i)=>RANK[c]=i+1);
+const MAP={'أ':'ا','إ':'ا','ٱ':'ا','ؤ':'و','ئ':'ی','ي':'ی','ى':'ی','ك':'ک','ة':'ه','ۀ':'ه','ہ':'ه','ھ':'ه'};
+const DIAC=/[ؐ-ًؚ-ٰٟـۖ-ۭ]/g;
+const fixLetters=s=>String(s||'').replace(/[يىك]/g,c=>MAP[c]).trim();
+const bare=s=>[...String(s||'').normalize('NFC').replace(DIAC,'').replace(/[‌‍‎‏]/g,'')].map(c=>MAP[c]||c).join('').replace(/\s+/g,' ').trim();
+const dupKey=s=>bare(s).replace(/[\s.,،؛;:!?؟«»"'()\[\]\-ـ…]/g,'');
+const sortKey=s=>[...bare(s)].map(c=>c===' '?0:RANK[c]||(/[0-9۰-۹]/.test(c)?200+c.charCodeAt(0)%16:1000+c.charCodeAt(0)));
+function cmp(a,b){
+ const x=sortKey(a.word),y=sortKey(b.word);
+ for(let i=0;i<Math.min(x.length,y.length);i++)if(x[i]!==y[i])return x[i]-y[i];
+ return (x.length-y.length)||a.word.localeCompare(b.word,'fa')||(a.created||0)-(b.created||0);
+}
+const groupOf=w=>{const c=[...bare(w)][0]||'';if(c==='آ'||c==='ا')return'آ، ا';return RANK[c]?c:'سایر'};
+const splitM=m=>String(m||'').split(/[،,؛;]/).map(dupKey).filter(Boolean);
+
+/* ---------- state + storage (GitHub) ---------- */
+const OWNER='mahboubmv93-lab',REPO='lori-dictionary',BR='main';
+const API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
+let entries=[],meta={title:'واژه‌نامه لری به فارسی',author:'',font:'Vazirmatn',size:'A5',cols:'2'};
+let editingId=null,lastField=null,ghToken=null;
+const LS='loriDict.v1';
+const newId=()=>'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const clean=e=>({word:e.word,meanings:e.meanings,note:e.note||'',created:e.created||Date.now(),updated:Date.now()});
+function readLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d){entries=(d.entries||[]).map(x=>sanitize(x,x.id||newId()));Object.assign(meta,d.meta||{})}}catch(e){}}
+function writeLocal(){try{localStorage.setItem(LS,JSON.stringify({entries,meta}))}catch(e){}}
+function sanitize(d,id){return{id:String(id),word:String(d.word||''),meanings:Array.isArray(d.meanings)?d.meanings.map(String):[],note:String(d.note||''),created:+d.created||0,updated:+d.updated||0}}
+const setStatus=t=>{$('status').textContent=t};
+const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(r)};
+function ghFetch(path,opt={},tok=ghToken){
+ const get=!opt.method;
+ return fetch(API+path+(get?'?ref='+BR+'&t='+Date.now():''),{method:opt.method||'GET',body:opt.body,cache:'no-store',
+  headers:{Authorization:'Bearer '+tok,Accept:opt.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
+}
+async function putFile(path,text,msg,tok=ghToken){
+ for(let a=0;a<2;a++){
+  let sha;const g=await ghFetch(path,{},tok);
+  if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw {code:'gh',status:g.status};
+  const r=await ghFetch(path,{method:'PUT',body:JSON.stringify({message:msg,content:b64e(text),branch:BR,sha})},tok);
+  if(r.ok)return;if(r.status===401||r.status===403)throw {code:'gh',status:r.status};
+ }
+ throw {code:'gh',status:409};
+}
+async function loadData(){
+ let d=null;
+ try{
+  if(ghToken){const r=await ghFetch('data.json',{raw:true});if(r.ok)d=await r.json();else if(r.status===404)d={entries:[]};else if(r.status===401){logoutNow('نشست نویسنده منقضی شده؛ دوباره وارد شوید');return loadData()}}
+  else{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok)d=await r.json();else if(r.status===404)d={entries:[]}}
+ }catch(e){}
+ if(!d){setStatus('اتصال به اینترنت برقرار نیست؛ آخرین نسخه ذخیره‌شده در همین مرورگر نمایش داده می‌شود.');return}
+ entries=(Array.isArray(d.entries)?d.entries:[]).filter(x=>x&&x.word).map((x,i)=>sanitize(x,x.id||('e'+i)));
+ if(d.meta)for(const k of['title','author','font','size','cols'])if(typeof d.meta[k]==='string')meta[k]=d.meta[k];
+ writeLocal();renderAll();setStatus(fa(entries.length)+' واژه در کتاب.'+(ghToken?' هر تغییر خودکار در GitHub ذخیره می‌شود.':''));
+}
+let chain=Promise.resolve(),pending=0;
+function persist(msg){
+ const text=dump();pending++;setStatus('در حال ذخیره در GitHub…');
+ chain=chain.then(()=>putFile('data.json',text,msg)).then(()=>{if(!--pending)setStatus('ذخیره شد ('+fa(entries.length)+' واژه). سایت تا چند دقیقه دیگر به‌روز می‌شود.')})
+  .catch(e=>{pending--;setStatus('ذخیره در GitHub انجام نشد. تغییرها در همین مرورگر مانده‌اند؛ اینترنت را بررسی کنید و یک تغییر دیگر یا «ذخیره دوباره» بزنید.');toast('ذخیره در GitHub ناموفق بود');if(e&&e.status===401)logoutNow('توکن GitHub دیگر معتبر نیست؛ دوباره راه‌اندازی کنید')});
+ return chain;
+}
+async function putEntry(e,bulk){
+ if(!authed){toast('برای ثبت، وارد حساب نویسنده شوید');throw {code:'auth'}}
+ const i=entries.findIndex(x=>x.id===e.id);const v={id:e.id,...clean(e)};if(i>=0)entries[i]=v;else entries.push(v);
+ writeLocal();renderAll();if(!bulk)persist((i>=0?'ویرایش':'افزودن')+' واژه: '+e.word);
+}
+async function delEntry(id){
+ if(!authed)throw {code:'auth'};
+ const e=entries.find(x=>x.id===id);entries=entries.filter(x=>x.id!==id);writeLocal();renderAll();persist('حذف واژه: '+(e?e.word:id));
+}
+let metaTimer=null;
+function saveMeta(){if(!authed)return;clearTimeout(metaTimer);writeLocal();metaTimer=setTimeout(()=>persist('تنظیمات کتاب'),1500)}
+
+/* ---------- UI helpers ---------- */
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+function modal(html,buttons){
+ const d=$('dlg');d.innerHTML=html+'<div class="row" id="mbtns"></div>';
+ buttons.forEach(b=>{const el=document.createElement('button');el.className='btn '+(b.cls||'');el.textContent=b.label;el.onclick=()=>{const r=b.on&&b.on();if(r!==false)closeModal()};$('mbtns').appendChild(el)});
+ $('ov').classList.add('on');setTimeout(()=>$('mbtns').firstChild?.focus(),30);
+}
+function closeModal(){$('ov').classList.remove('on')}
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
+$('dlg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();$('mbtns').firstChild?.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!$('tab-write').classList.contains('hidden')){e.preventDefault();trySave()}});
+
+/* ---------- tabs ---------- */
+function tab(w){if(w==='write'&&!authed)w='book';const b=w==='book';$('tab-write').classList.toggle('hidden',b);$('tab-book').classList.toggle('hidden',!b);$('t-write').setAttribute('aria-selected',!b);$('t-book').setAttribute('aria-selected',b);if(b)renderBook()}
+$('t-write').onclick=()=>tab('write');$('t-book').onclick=()=>tab('book');
+
+/* ---------- diacritic toolbar ---------- */
+document.addEventListener('focusin',e=>{if(e.target.matches('#tab-write input[type=text]:not(#q),#tab-write textarea'))lastField=e.target});
+$('tools').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('tools').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const f=lastField||$('word');f.focus();
+ const s=f.selectionStart??f.value.length,en=f.selectionEnd??s;
+ f.setRangeText(b.dataset.c,s,en,'end');f.dispatchEvent(new Event('input',{bubbles:true}));
+});
+
+/* ---------- form ---------- */
+function addMeaningRow(v=''){
+ const r=document.createElement('div');r.className='mrow';
+ r.innerHTML='<span class="n"></span><input type="text" autocomplete="off" placeholder="معنی فارسی"><button class="x" type="button" title="حذف این معنی">×</button>';
+ r.querySelector('input').value=v;
+ r.querySelector('.x').onclick=()=>{if($('meanings').children.length>1){r.remove();numberRows();checkLive()}else{r.querySelector('input').value='';checkLive()}};
+ r.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();addMeaningRow().querySelector('input').focus()}});
+ $('meanings').appendChild(r);numberRows();return r;
+}
+function numberRows(){[...$('meanings').children].forEach((r,i)=>r.querySelector('.n').textContent=fa(i+1)+'.')}
+$('addMeaning').onclick=()=>addMeaningRow().querySelector('input').focus();
+const formMeanings=()=>[...$('meanings').querySelectorAll('input')].map(i=>fixLetters(i.value)).filter(Boolean);
+function resetForm(){editingId=null;$('word').value='';$('note').value='';$('meanings').innerHTML='';addMeaningRow();$('editing').style.display='none';$('formTitle').textContent='مدخل تازه';$('save').textContent='ثبت در کتاب';$('wordWarn').innerHTML='';$('meanWarn').innerHTML='';$('word').focus()}
+$('clear').onclick=resetForm;
+
+function findDups(word,means,skip){
+ const wk=dupKey(word),mk=new Set(means.flatMap(splitM));const out=[];
+ for(const e of entries){if(e.id===skip)continue;
+  const byWord=wk&&dupKey(e.word)===wk;
+  const hit=e.meanings.filter(m=>splitM(m).some(p=>mk.has(p)));
+  if(byWord||hit.length)out.push({e,byWord,hit});}
+ return out;
+}
+function dupCard(d){
+ const ms=d.e.meanings.map(m=>d.hit.includes(m)?'<mark>'+esc(m)+'</mark>':esc(m)).join('، ');
+ const why=[d.byWord?'واژه لری یکسان':'',d.hit.length?'معنی مشترک':''].filter(Boolean).join(' + ');
+ return '<div class="dup"><span class="why">'+why+'</span><b>'+(d.byWord?'<mark>'+esc(d.e.word)+'</mark>':esc(d.e.word))+'</b><div>'+ms+'</div>'+(d.e.note?'<div class="hint">'+esc(d.e.note)+'</div>':'')+'</div>';
+}
+function checkLive(){
+ const w=$('word').value,ds=findDups(w,formMeanings(),editingId);
+ const wd=ds.filter(d=>d.byWord),md=ds.filter(d=>!d.byWord&&d.hit.length);
+ $('wordWarn').innerHTML=wd.length?'<div class="alert">این واژه را قبلاً ثبت کرده‌اید ('+fa(wd.length)+' مدخل). <button type="button" data-show="w">نمایش</button></div>':'';
+ $('meanWarn').innerHTML=md.length?'<div class="alert">این معنی برای واژه دیگری هم ثبت شده: '+md.slice(0,3).map(d=>'<b>'+esc(d.e.word)+'</b>').join('، ')+' <button type="button" data-show="m">نمایش</button></div>':'';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(!b)return;const ds=findDups($('word').value,formMeanings(),editingId).filter(d=>b.dataset.show==='w'?d.byWord:!d.byWord);modal('<h3>مدخل‌های ثبت‌شده مشابه</h3>'+ds.map(dupCard).join(''),[{label:'بستن'}])});
+let liveT;$('word').addEventListener('input',()=>{clearTimeout(liveT);liveT=setTimeout(checkLive,150)});
+$('meanings').addEventListener('input',()=>{clearTimeout(liveT);liveT=setTimeout(checkLive,250)});
+
+async function commit(e){
+ try{await putEntry(e);toast(editingId?'تغییرات ذخیره شد':'«'+e.word+'» در کتاب ثبت شد');const id=e.id;resetForm();setTimeout(()=>flash(id),300)}
+ catch(err){if(err&&err.code==='auth')return;toast(err&&err.code==='quota_exceeded'?'حافظه پر شده است؛ از داده‌ها پشتیبان بگیرید':'ذخیره نشد؛ دوباره تلاش کنید')}
+}
+function trySave(){
+ const word=fixLetters($('word').value),means=formMeanings(),note=fixLetters($('note').value);
+ if(!word){toast('واژه لری را بنویسید');$('word').focus();return}
+ if(!means.length){toast('دست‌کم یک معنی بنویسید');$('meanings').querySelector('input').focus();return}
+ const old=editingId&&entries.find(x=>x.id===editingId);
+ const e={id:editingId||newId(),word,meanings:means,note,created:old?old.created:Date.now()};
+ const ds=findDups(word,means,editingId);
+ if(!ds.length){commit(e);return}
+ const anyW=ds.some(d=>d.byWord);
+ modal('<h3>'+(anyW?'این واژه را قبلاً ثبت کرده‌اید':'این معنی قبلاً برای واژه دیگری ثبت شده')+'</h3><p class="hint">مدخل‌های موجود در کتاب:</p>'+ds.map(dupCard).join('')+'<p>با این حال می‌خواهید «'+esc(word)+'» ثبت شود؟</p>',
+  [{label:'بله، با این حال ثبت شود',cls:'p',on:()=>commit(e)},{label:'نه، برمی‌گردم',on:()=>$('word').focus()}]);
+}
+$('save').onclick=trySave;
+
+function startEdit(id){
+ const e=entries.find(x=>x.id===id);if(!e)return;tab('write');editingId=id;
+ $('word').value=e.word;$('note').value=e.note||'';$('meanings').innerHTML='';(e.meanings.length?e.meanings:['']).forEach(m=>addMeaningRow(m));
+ $('editing').style.display='block';$('editing').textContent='در حال ویرایش: '+e.word;$('formTitle').textContent='ویرایش مدخل';$('save').textContent='ذخیره تغییرات';
+ checkLive();$('word').focus();window.scrollTo({top:0,behavior:'smooth'});
+}
+function askDelete(id){const e=entries.find(x=>x.id===id);if(!e)return;
+ modal('<h3>حذف «'+esc(e.word)+'»؟</h3><p class="hint">این مدخل از کتاب پاک می‌شود.</p>',[{label:'حذف شود',cls:'p',on:async()=>{try{await delEntry(id);if(editingId===id)resetForm();toast('حذف شد')}catch(er){toast('حذف نشد')}}},{label:'انصراف'}])}
+
+/* ---------- list ---------- */
+function flash(id){const el=document.querySelector('[data-id="'+id+'"]');if(el){el.scrollIntoView({block:'nearest'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
+function renderList(){
+ const q=dupKey($('q').value),all=[...entries].sort(cmp);
+ const rows=q?all.filter(e=>dupKey(e.word).includes(q)||e.meanings.some(m=>dupKey(m).includes(q))):all;
+ $('count').textContent='('+fa(entries.length)+' واژه)';
+ if(!entries.length){$('list').innerHTML='<div class="empty">هنوز واژه‌ای ثبت نشده. نخستین واژه لری را در فرم بنویسید؛ کتاب خودش به ترتیب الفبا چیده می‌شود.</div>';return}
+ if(!rows.length){$('list').innerHTML='<div class="empty">چیزی پیدا نشد.</div>';return}
+ let g=null,h='';
+ for(const e of rows){const gg=groupOf(e.word);if(gg!==g){g=gg;h+='<div class="lg">'+esc(g)+'</div>'}
+  h+='<div class="it" data-id="'+esc(e.id)+'"><div class="t"><b>'+esc(e.word)+'</b><span class="m">'+e.meanings.map(esc).join('، ')+'</span></div><div class="acts"><button data-ed="'+esc(e.id)+'">ویرایش</button><button data-del="'+esc(e.id)+'">حذف</button></div></div>'}
+ $('list').innerHTML=h;
+}
+$('list').addEventListener('click',e=>{const a=e.target.closest('[data-ed]'),d=e.target.closest('[data-del]');if(a)startEdit(a.dataset.ed);if(d)askDelete(d.dataset.del)});
+$('q').addEventListener('input',renderList);
+
+/* ---------- book ---------- */
+const BOOKCSS=`
+.bk{font-family:var(--bf,Vazirmatn),Vazirmatn,serif;color:#111;direction:rtl;line-height:1.85}
+.bk .cover{min-height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:3px double #a3122a;padding:40px 20px;margin-bottom:40px;break-after:page;page-break-after:always}
+.bk .cover h1{font-size:40px;margin:0 0 10px;line-height:1.3;color:#1f3a5f}
+.bk .cover .sub{font-size:18px;color:#555}
+.bk .cover .au{font-size:20px;margin-top:40px}
+.bk .cover .cn{font-size:14px;color:#777;margin-top:10px}
+.bk .sec{margin-bottom:26px;break-before:auto}
+.bk .sec h2{text-align:center;font-size:34px;color:#a3122a;margin:12px 0 14px;border-top:1px solid #ccc;border-bottom:1px solid #ccc;padding:2px 0;break-after:avoid;page-break-after:avoid}
+.bk .cols{column-count:var(--bc,2);column-gap:28px;column-rule:1px solid #ddd}
+.bk .en{margin:0 0 8px;break-inside:avoid;page-break-inside:avoid;text-align:justify;font-size:15px}
+.bk .hw{font-weight:700;font-size:18px;color:#1f3a5f}
+.bk .nm{color:#a3122a;font-weight:700;font-size:13px}
+.bk .nt{display:block;color:#555;font-size:13px;font-style:normal}
+.bk .nt::before{content:"◂ "}
+.bk .emp{text-align:center;color:#888;padding:60px 0}
+@media (max-width:520px){.bk .cols{column-count:1}}
+@media print{.bk .cols{column-count:var(--bc,2)}}
+`;
+$('bookcss').textContent=BOOKCSS;
+function bookHTML(){
+ const list=[...entries].sort(cmp);
+ let h='<div class="bk" style="--bf:\''+esc(meta.font)+'\';--bc:'+(meta.cols==='1'?1:2)+'"><div class="cover"><h1>'+esc(meta.title||'واژه‌نامه لری به فارسی')+'</h1><div class="sub">واژه‌های گویش لری با معنی فارسی</div>'+(meta.author?'<div class="au">'+esc(meta.author)+'</div>':'')+'<div class="cn">'+fa(list.length)+' واژه</div></div>';
+ if(!list.length)return h+'<div class="emp">هنوز واژه‌ای ثبت نشده است.</div></div>';
+ let g=null;
+ for(const e of list){const gg=groupOf(e.word);if(gg!==g){if(g!==null)h+='</div></section>';g=gg;h+='<section class="sec"><h2>'+esc(gg)+'</h2><div class="cols">'}
+  const ms=e.meanings.length>1?e.meanings.map((m,i)=>'<span class="nm">'+fa(i+1)+'.</span> '+esc(m)).join(' '):esc(e.meanings[0]||'');
+  h+='<p class="en"><span class="hw">'+esc(e.word)+'</span>: '+ms+(e.note?'<i class="nt">'+esc(e.note)+'</i>':'')+'</p>'}
+ return h+'</div></section></div>';
+}
+const pageCSS=()=>'@page{size:'+(meta.size==='A4'?'A4':'A5')+';margin:16mm 14mm 18mm;@bottom-center{content:counter(page);font-family:Vazirmatn}}';
+function renderBook(){$('book').innerHTML=bookHTML();$('pagecss').textContent=pageCSS()}
+function renderAll(){renderList();if(!$('tab-book').classList.contains('hidden'))renderBook();
+ document.activeElement!==$('bTitle')&&($('bTitle').value=meta.title||'');
+ document.activeElement!==$('bAuthor')&&($('bAuthor').value=meta.author||'');
+ $('bFont').value=meta.font;$('bSize').value=meta.size;$('bCols').value=meta.cols}
+['bTitle','bAuthor','bFont','bSize','bCols'].forEach(id=>$(id).addEventListener('input',()=>{meta.title=$('bTitle').value;meta.author=$('bAuthor').value;meta.font=$('bFont').value;meta.size=$('bSize').value;meta.cols=$('bCols').value;renderBook();saveMeta()}));
+document.addEventListener('keydown',e=>{if(!authed&&(e.ctrlKey||e.metaKey)&&(e.key==='p'||e.key==='P'||e.code==='KeyP')){e.preventDefault();toast('چاپ فقط برای نویسنده مجاز است')}},true);
+$('print').onclick=()=>{if(!authed)return;renderBook();window.print()};
+function standalone(){
+ return '<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(meta.title)+'</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><style>body{margin:0 auto;max-width:820px;padding:24px;background:#fff}@media print{body{padding:0;max-width:none}}'+pageCSS()+BOOKCSS+'</style></head><body>'+bookHTML()+'<script>addEventListener("load",function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){print()},400)})})<\/script></body></html>';
+}
+function offer(name,data){const u=URL.createObjectURL(new Blob([data],{type:name.endsWith('.json')?'application/json':'text/html'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+$('dlBook').onclick=()=>authed&&offer('farhang-lori.html',standalone(),'متن HTML');
+const dump=()=>JSON.stringify({app:'lori-dictionary',version:1,meta,entries:[...entries].sort(cmp).map(e=>({id:e.id,word:e.word,meanings:e.meanings,note:e.note,created:e.created}))},null,1);
+$('exp').onclick=()=>authed&&offer('lori-dictionary-backup.json',dump(),'داده‌ها');
+$('copyJson').onclick=async()=>{try{await navigator.clipboard.writeText(dump());toast('داده‌ها کپی شد')}catch(e){toast('کپی نشد')}};
+$('imp').addEventListener('change',async ev=>{
+ const f=ev.target.files[0];ev.target.value='';if(!f)return;
+ let d;try{d=JSON.parse(await f.text())}catch(e){toast('فایل پشتیبان خوانا نیست');return}
+ const list=(Array.isArray(d)?d:d.entries||[]).filter(x=>x&&x.word);
+ const have=new Set(entries.map(e=>dupKey(e.word)+'|'+e.meanings.map(dupKey).join('|')));
+ const fresh=list.filter(x=>!have.has(dupKey(x.word)+'|'+(x.meanings||[]).map(dupKey).join('|')));
+ modal('<h3>بارگذاری پشتیبان</h3><p>'+fa(list.length)+' مدخل در فایل است؛ '+fa(fresh.length)+' مدخل تازه افزوده می‌شود و مدخل‌های کاملاً یکسان کنار گذاشته می‌شوند.</p>',[{label:'افزودن',cls:'p',on:async()=>{
+  const before=entries.length;let n=0;for(const x of fresh){try{await putEntry({id:newId(),word:fixLetters(x.word),meanings:(x.meanings||[]).map(fixLetters).filter(Boolean),note:fixLetters(x.note||''),created:+x.created||Date.now()},true);n++}catch(e){}}
+  if(n)persist('بارگذاری '+n+' واژه از پشتیبان');
+  if(d.meta&&before===0&&n){for(const k of['title','author','font','size','cols'])if(typeof d.meta[k]==='string')meta[k]=d.meta[k];writeLocal();renderAll()}toast(fa(n)+' مدخل افزوده شد')}},{label:'انصراف'}]);
+});
+
+/* ---------- author login (GitHub token sealed by password) ---------- */
+let authed=false;
+const SK='loriDict.gh';
+const enc=new TextEncoder(),dec=new TextDecoder();
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const unhex=h=>new Uint8Array((h.match(/../g)||[]).map(x=>parseInt(x,16)));
+const normU=u=>String(u||'').trim().toLowerCase();
+async function keyFor(pw,user,salt,iter){const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode(user+':'+salt),iterations:iter,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(token,user,pw){const salt=hex(crypto.getRandomValues(new Uint8Array(16))),iv=crypto.getRandomValues(new Uint8Array(12)),iter=310000;
+ const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFor(pw,user,salt,iter),enc.encode(token));return{v:1,user,salt,iter,iv:hex(iv),ct:hex(ct)}}
+async function unseal(a,pw){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unhex(a.iv)},await keyFor(pw,a.user,a.salt,a.iter),unhex(a.ct));return dec.decode(pt)}
+async function fetchAuth(){try{const r=await fetch('auth.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const a=await r.json();if(a&&a.ct&&a.user)return a}}catch(e){}return null}
+function getTok(){try{return sessionStorage.getItem(SK)||localStorage.getItem(SK)}catch(e){return null}}
+function setTok(t,remember){try{sessionStorage.removeItem(SK);localStorage.removeItem(SK);if(t)(remember?localStorage:sessionStorage).setItem(SK,t)}catch(e){}}
+let authUser='';
+function applyAuth(){
+ document.body.classList.toggle('guest',!authed);
+ const b=$('t-login');b.disabled=false;b.textContent='ورود نویسنده';
+ b.classList.toggle('hidden',authed);$('t-write').classList.toggle('hidden',!authed);
+ for(const id of['who','chpw','logout'])$(id).classList.toggle('hidden',!authed);
+ $('who').textContent=authed?'نویسنده: '+authUser:'';
+ for(const id of['bTitle','bAuthor'])$(id).disabled=!authed;
+ if(!authed){if(editingId)resetForm();tab('book')}
+}
+function logoutNow(msg){setTok(null);ghToken=null;authed=false;applyAuth();if(msg)toast(msg)}
+const field=(id,label,type='text',ac='off')=>'<label for="'+id+'">'+label+'</label><input type="'+type+'" id="'+id+'" autocomplete="'+ac+'">';
+let busy=false;
+async function openLogin(){
+ const a=await fetchAuth();
+ if(!a){openSetup(false);return}
+ modal('<h3>ورود نویسنده</h3>'+field('aU','نام کاربری','text','username')+field('aP','رمز عبور','password','current-password')+'<label class="chk"><input type="checkbox" id="aR"> مرا در این دستگاه به خاطر بسپار</label><div class="err" id="aE"></div><button class="linkb" type="button" id="aF">رمز را فراموش کرده‌ام</button>',
+  [{label:'ورود',cls:'p',on:()=>{doLogin(a);return false}},{label:'انصراف'}]);
+ $('aF').onclick=()=>openSetup(true);setTimeout(()=>$('aU').focus(),40);
+}
+function openSetup(reset){
+ modal('<h3>'+(reset?'ساخت دوباره نام کاربری و رمز':'راه‌اندازی حساب نویسنده')+'</h3><p class="hint">'+(reset?'برای بازنشانی، یک توکن GitHub تازه بسازید. این کار ثابت می‌کند صاحب سایت هستید. واژه‌ها دست نمی‌خورند.':'این کار فقط یک بار انجام می‌شود.')+' توکن را از <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">این صفحه GitHub</a> بسازید: در بخش Repository access فقط مخزن <b>'+REPO+'</b> را انتخاب کنید و در Permissions گزینه Contents را روی Read and write بگذارید.</p>'
+  +field('sT','توکن GitHub','password','off')+field('aU','نام کاربری دلخواه','text','username')+field('aP','رمز عبور (دست‌کم ۸ نویسه)','password','new-password')+field('aP2','تکرار رمز عبور','password','new-password')+'<div class="err" id="aE"></div>',
+  [{label:'ذخیره و ورود',cls:'p',on:()=>{doSetup();return false}},{label:'انصراف'}]);
+ setTimeout(()=>$('sT').focus(),40);
+}
+async function doSetup(){
+ if(busy)return;const t=$('sT').value.trim(),u=normU($('aU').value),p=$('aP').value,p2=$('aP2').value,E=$('aE');
+ if(t.length<20){E.textContent='توکن GitHub را درست وارد کنید';return}
+ if(u.length<3){E.textContent='نام کاربری دست‌کم ۳ نویسه باشد';return}
+ if(p.length<8){E.textContent='رمز دست‌کم ۸ نویسه باشد';return}
+ if(p!==p2){E.textContent='دو رمز یکسان نیستند';return}
+ busy=true;E.textContent='در حال بررسی توکن و ذخیره…';
+ try{const a=await seal(t,u,p);await putFile('auth.json',JSON.stringify(a,null,1),'به‌روزرسانی حساب نویسنده',t);
+  ghToken=t;authUser=u;authed=true;setTok(JSON.stringify({t,u}),false);closeModal();applyAuth();tab('write');toast('خوش آمدید، '+u);loadData()}
+ catch(e){E.textContent=e&&(e.status===401||e.status===403||e.status===404)?'این توکن اجازه نوشتن در مخزن '+REPO+' را ندارد':'ذخیره نشد؛ اینترنت را بررسی کنید'}
+ busy=false;
+}
+let fails=0,lockUntil=0;
+async function doLogin(a){
+ if(busy)return;const E=$('aE');
+ if(Date.now()<lockUntil){E.textContent='چند بار اشتباه زدید؛ کمی صبر کنید';return}
+ busy=true;E.textContent='در حال بررسی…';
+ const u=normU($('aU').value),p=$('aP').value;let t=null;
+ if(u===a.user){try{t=await unseal(a,p)}catch(e){}}
+ busy=false;
+ if(!t){fails++;if(fails>=5){lockUntil=Date.now()+30000;fails=0}E.textContent='نام کاربری یا رمز درست نیست';$('aP').select();return}
+ fails=0;ghToken=t;authUser=a.user;authed=true;setTok(JSON.stringify({t,u:a.user}),$('aR').checked);closeModal();applyAuth();tab('write');toast('خوش آمدید، '+a.user);loadData();
+}
+function openChange(){
+ modal('<h3>تغییر رمز</h3>'+field('cO','رمز فعلی','password','current-password')+field('cP','رمز تازه (دست‌کم ۸ نویسه)','password','new-password')+field('cP2','تکرار رمز تازه','password','new-password')+'<div class="err" id="aE"></div>',
+  [{label:'ذخیره رمز تازه',cls:'p',on:()=>{doChange();return false}},{label:'انصراف'}]);
+ setTimeout(()=>$('cO').focus(),40);
+}
+async function doChange(){
+ if(busy)return;const E=$('aE'),o=$('cO').value,p=$('cP').value,p2=$('cP2').value;
+ if(p.length<8){E.textContent='رمز تازه دست‌کم ۸ نویسه باشد';return}
+ if(p!==p2){E.textContent='دو رمز تازه یکسان نیستند';return}
+ busy=true;E.textContent='در حال بررسی…';
+ try{const a=await fetchAuth();let t=null;try{t=await unseal(a,o)}catch(e){}
+  if(!t){E.textContent='رمز فعلی درست نیست';busy=false;return}
+  await putFile('auth.json',JSON.stringify(await seal(t,a.user,p),null,1),'تغییر رمز نویسنده');closeModal();toast('رمز عوض شد')}
+ catch(e){E.textContent='ذخیره نشد؛ دوباره تلاش کنید'}
+ busy=false;
+}
+$('resave').onclick=()=>authed&&persist('ذخیره دوباره');
+$('t-login').onclick=openLogin;$('chpw').onclick=openChange;
+$('logout').onclick=()=>{logoutNow('از حساب نویسنده خارج شدید');loadData()};
+
+/* ---------- boot ---------- */
+readLocal();resetForm();renderAll();renderBook();
+{const s=getTok();if(s){try{const o=JSON.parse(s);if(o.t){ghToken=o.t;authUser=o.u||'';authed=true}}catch(e){}}}
+applyAuth();loadData();
+}
+</script>
+</body>
+</html>
